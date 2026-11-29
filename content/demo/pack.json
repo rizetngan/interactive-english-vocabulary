@@ -1,7 +1,7 @@
 {
   "version": 1,
   "id": "demo-en-zh",
-  "title": "Vocab Garden · 20词示例",
+  "title": "Vocab Garden · 22词示例",
   "themes": [
     {
       "id": "space",
@@ -322,6 +322,35 @@
       "theme": "phonics",
       "number": 20,
       "day": 5
+    },
+    {
+      "w": "breath",
+      "zh": "一口气",
+      "pos": "n.",
+      "ex": "Take a deep breath.",
+      "cn": "深吸一口气。",
+      "ipa": "/breθ/",
+      "blocks": [
+        "breath"
+      ],
+      "theme": "actions",
+      "number": 21,
+      "day": 1
+    },
+    {
+      "w": "language",
+      "zh": "语言",
+      "pos": "n.",
+      "ex": "English is a useful language.",
+      "cn": "英语是一门有用的语言。",
+      "ipa": "/ˈlæŋɡwɪdʒ/",
+      "blocks": [
+        "lan",
+        "guage"
+      ],
+      "theme": "relations",
+      "number": 22,
+      "day": 1
     }
   ]
 }

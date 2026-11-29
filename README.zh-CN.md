@@ -6,15 +6,26 @@
 
 **从理解词义，到独立拼写与主动回想。**
 
-[在线体验](https://rizetngan.github.io/vocab-garden/) · [English](README.md) · [自定义词库](docs/content-packs.md) · [架构说明](docs/architecture.md)
+[完整学习流程 Demo](https://rizetngan.github.io/vocab-garden/?demo=workflow) · [互动展厅](https://rizetngan.github.io/vocab-garden/?demo=gallery) · [正式应用](https://rizetngan.github.io/vocab-garden/) · [English](README.md) · [自定义词库](docs/content-packs.md) · [架构说明](docs/architecture.md)
 
 </div>
+
+## 完整学习流程演示
+
+[![真实浏览器操作录制](screenshots/workflow.gif)](https://rizetngan.github.io/vocab-garden/?demo=workflow)
+
+三个精选单词串起完整学习闭环，另有八种可自由操作的原版 SVG 互动场景。演示记录与正式学习数据隔离。
+
+| pour · 液体流动 | repair · 因果交互 |
+| --- | --- |
+| ![倒奶](screenshots/demo-pour.png) | ![修自行车](screenshots/demo-repair.png) |
+| ![对照图片](screenshots/demo-compare.png) | ![重心控制](screenshots/demo-balance.png) |
 
 ## 项目特色
 
 Vocab Garden 将学习引擎与教学内容分离，通过词义互动、整词听读、听音补全、主动回想和分组默写形成学习闭环。
 
-- 可复用 SVG 词义选择组件，搭配通用情境题。
+- 8个精选原创 SVG 词义互动，支持拖动、点击、多步骤操作，搭配通用情境题。
 - 拼写分块、浏览器整词朗读、听音补全。
 - 主动回想、立即或延迟分组默写。
 - 跨天复习、独立拼写与稳定掌握分级。
@@ -51,7 +62,7 @@ npm start
 
 首页选择主题并开始学习。完成词义理解后认识英文、听音补全，再遮住英文主动回想。每组学习完成可立即整词默写，也可稍后继续。仅独立整词拼写计入独立掌握，跨天成功后逐步达到稳定掌握。
 
-在「找单词」搜索或单独练习。在「我的进步」查看记录、导入导出备份、导入自定义词库。示例包包含20词和5类主题；自定义词库格式见 [内容包说明](docs/content-packs.md)。
+在「找单词」搜索或单独练习。在「我的进步」查看记录、导入导出备份、导入自定义词库。示例包包含22词和5类主题；自定义词库格式见 [内容包说明](docs/content-packs.md)。
 
 ## 开发与测试
 
@@ -63,6 +74,6 @@ npm test
 
 ## 开源范围
 
-通用代码和本次独立制作的公开示例内容使用 GPL-3.0-or-later。原完整版475词教研、逐词专用互动、照片和录音素材不在公开仓库中。公开示例的拼写分块并非经逐词真人审校的音素录音；整词语音依赖浏览器与设备语音能力。
+通用代码和本次独立制作的公开示例内容使用 GPL-3.0-or-later。原完整版475词教研、其余逐词专用互动、照片和录音素材不在公开仓库中；仅公开八个精选原创矢量互动。公开示例的拼写分块并非经逐词真人审校的音素录音；整词语音依赖浏览器与设备语音能力。
 
 © 2026 Rizet Ngan · [许可证](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)

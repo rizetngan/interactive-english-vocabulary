@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- Add eight original vector-only interactive scenes and two new sample words (22 total).
+- Add a three-word guided learning workflow and an independent eight-scene gallery.
+- Keep demo sessions in memory, isolated from regular progress.
+- Migrate the original public 20-word pack records to the expanded pack, and retain legacy backup import.
+- Add actual browser-recorded workflow GIF and gallery screenshots.
+- Exclude all original background photos and recorded phoneme audio.
+
 ## 1.0.0
 
 - Extract reusable learning and review algorithms from the original application.

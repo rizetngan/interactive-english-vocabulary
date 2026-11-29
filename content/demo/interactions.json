@@ -198,5 +198,25 @@
       "底部"
     ],
     "answer": 0
+  },
+  "breath": {
+    "kind": "text",
+    "prompt": "请选择正确的词义。",
+    "options": [
+      "一口气",
+      "底部",
+      "词典"
+    ],
+    "answer": 0
+  },
+  "language": {
+    "kind": "text",
+    "prompt": "请选择正确的词义。",
+    "options": [
+      "语言",
+      "底部",
+      "词典"
+    ],
+    "answer": 0
   }
 }

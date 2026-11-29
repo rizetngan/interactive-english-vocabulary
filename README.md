@@ -6,7 +6,7 @@
 
 **An open-source interactive vocabulary learning engine.**
 
-[Live demo](https://rizetngan.github.io/vocab-garden/) · [简体中文](README.zh-CN.md) · [Content packs](docs/content-packs.md) · [Architecture](docs/architecture.md)
+[Workflow demo](https://rizetngan.github.io/vocab-garden/?demo=workflow) · [Interaction gallery](https://rizetngan.github.io/vocab-garden/?demo=gallery) · [Launch app](https://rizetngan.github.io/vocab-garden/) · [简体中文](README.zh-CN.md) · [Content packs](docs/content-packs.md) · [Architecture](docs/architecture.md)
 
 [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 ![Platform: Web](https://img.shields.io/badge/platform-Web-orange)
@@ -14,11 +14,22 @@
 
 </div>
 
+## See the learning workflow
+
+[![Actual browser-recorded learning workflow](screenshots/workflow.gif)](https://rizetngan.github.io/vocab-garden/?demo=workflow)
+
+Try **pour**, **compare** and **repair** in the guided workflow. The eight-scene gallery offers drag, click, multi-step and keyboard interactions without changing your regular learning progress.
+
+| Pour · liquid movement | Repair · cause and effect |
+| --- | --- |
+| ![Pour](screenshots/demo-pour.png) | ![Repair](screenshots/demo-repair.png) |
+| ![Compare](screenshots/demo-compare.png) | ![Balance](screenshots/demo-balance.png) |
+
 ## What makes it different
 
 Vocab Garden guides learners from meaning to spelling and independent recall. A configurable content pack drives the same learning engine, rather than hard-coding a curriculum into the application.
 
-- Visual meaning activities with reusable SVG choice components.
+- Eight original SVG meaning scenes with drag, click and multi-step interactions, plus generic choices.
 - Whole-word pronunciation, spelling groups and listening cloze.
 - Active recall followed by optional group dictation, immediately or later.
 - Spaced review, independent mastery tracking and resume support.
@@ -64,7 +75,7 @@ Only unassisted full-word spelling earns independent spelling mastery. Stability
 
 ## Use your own vocabulary
 
-Open **My Progress / 我的进步 → 导入自定义词库** and import a JSON file following the [content pack format](docs/content-packs.md). The included example contains 20 words across five topics. The interface is currently Chinese, with English target vocabulary.
+Open **My Progress / 我的进步 → 导入自定义词库** and import a JSON file following the [content pack format](docs/content-packs.md). The included example contains 22 words across five topics. The interface is currently Chinese, with English target vocabulary.
 
 ## Development
 
@@ -76,6 +87,6 @@ The app uses native ES modules, CSS, SVG, browser speech synthesis and local sto
 
 ## Scope and license
 
-The public engine and original public demo content are licensed under GPL-3.0-or-later. The private 475-word curriculum, bespoke illustrations, photo collection, and recorded phoneme audio are not distributed. Demo spelling groups are illustrative, not individually teacher-reviewed phonics recordings. Whole-word pronunciation depends on available browser/OS speech voices.
+The public engine and original public demo content are licensed under GPL-3.0-or-later. The private 475-word curriculum, remaining bespoke illustrations, photo collection, and recorded phoneme audio are not distributed. Eight selected original vector scenes are public. Demo spelling groups are illustrative, not individually teacher-reviewed phonics recordings. Whole-word pronunciation depends on available browser/OS speech voices.
 
 © 2026 Rizet Ngan. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).

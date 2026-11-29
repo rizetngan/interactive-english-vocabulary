@@ -16,6 +16,6 @@ See [demo pack](../content/demo/pack.json) and [JSON schema](../schemas/vocabula
 }
 ```
 
-Use unique lowercase word keys, valid theme IDs, and spelling blocks that concatenate to the original word. The demo-specific interaction mappings live in content/demo/interactions.json; imported vocabulary falls back to generic meaning choices. For practical multiple-choice exercises provide at least three distinct meanings.
+Use unique lowercase word keys, valid theme IDs, and spelling blocks that concatenate to the original word. The demo-specific interaction mappings live in content/demo/interactions.json and the eight selected vector scenes in content/demo/showcase.json; imported vocabulary falls back to generic meaning choices. For practical multiple-choice exercises provide at least three distinct meanings.
 
 All packs are stored locally by the app. Only import files you are entitled to use. The backup is associated with the exact pack identity, not the original private application.
