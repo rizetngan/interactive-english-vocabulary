@@ -6,7 +6,7 @@
 
 **通过互动理解英语词汇，通过操作建立记忆。**
 
-[完整学习流程 Demo](https://rizetngan.github.io/interactive-english-vocabulary/?demo=workflow) · [互动展厅](https://rizetngan.github.io/interactive-english-vocabulary/?demo=gallery) · [正式应用](https://rizetngan.github.io/interactive-english-vocabulary/) · [English](README.md) · [自定义词库](docs/content-packs.md) · [架构说明](docs/architecture.md)
+[▶ 在线体验完整学习流程](https://rizetngan.github.io/interactive-english-vocabulary/?demo=workflow) · [8种互动场景展厅](https://rizetngan.github.io/interactive-english-vocabulary/?demo=gallery) · [正式应用](https://rizetngan.github.io/interactive-english-vocabulary/) · [English](README.md) · [自定义词库](docs/content-packs.md) · [架构说明](docs/architecture.md)
 
 </div>
 
