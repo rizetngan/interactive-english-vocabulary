@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {validatePack,packKey} from '../src/core/pack.mjs';
+import {stage17ClozeMask,stage17ClozeAssemble,stage17DraftValue} from '../src/learning/spelling.mjs';
+import {createLearningEngine} from '../src/core/learning-engine.mjs';
+const pack=validatePack(JSON.parse(fs.readFileSync(new URL('../content/demo/pack.json',import.meta.url))));
+test('all demo cloze and full dictation masks reconstruct original words',()=>{for(const w of pack.words)for(const full of [false,true]){const mask=stage17ClozeMask(w.w,full);const value=mask.blanks.map(i=>w.w[i]).join('');assert.equal(stage17ClozeAssemble(mask,value),w.w);assert.equal(stage17DraftValue(mask,w.w),value)}});
+test('reject duplicate words, missing themes, invalid blocks',()=>{for(const mutate of [p=>p.words.push(p.words[0]),p=>p.words[0].theme='missing',p=>p.words[0].blocks=['bad']]){const p=structuredClone(pack);mutate(p);assert.throws(()=>validatePack(p))}});
+test('pack identity changes with content and isolates storage',async()=>{const p=structuredClone(pack);p.words[0].zh='另一个释义';assert.notEqual(await packKey(pack),await packKey(p))});
+test('session persists and replacing records clears current session',()=>{const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};const e=createLearningEngine(pack,{storage});e.setSession({index:1,queue:[{w:'below'},{w:'bottom'}]});const restored=createLearningEngine(pack,{storage});assert.equal(restored.getState().active.index,1);restored.replaceRecords({below:{stage:3,seenDay:'2026-01-01'},unknown:{stage:3}});assert.equal(restored.getState().active,null);assert.equal(restored.R('below').stage,3);assert.equal(restored.R('unknown'),null)});
+test('unknown words cannot be inserted into records',()=>{const e=createLearningEngine(pack,{storage:{getItem:()=>null,setItem:()=>{}}});assert.throws(()=>e.markClean('unknown'))});

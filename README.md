@@ -1,0 +1,81 @@
+<div align="center">
+
+![Vocab Garden — interactive vocabulary learning](screenshots/hero-en.png)
+
+# Vocab Garden
+
+**An open-source interactive vocabulary learning engine.**
+
+[简体中文](README.zh-CN.md) · [Content packs](docs/content-packs.md) · [Architecture](docs/architecture.md)
+
+[![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
+![Platform: Web](https://img.shields.io/badge/platform-Web-orange)
+![No dependencies](https://img.shields.io/badge/runtime-dependency%20free-green)
+
+</div>
+
+## What makes it different
+
+Vocab Garden guides learners from meaning to spelling and independent recall. A configurable content pack drives the same learning engine, rather than hard-coding a curriculum into the application.
+
+- Visual meaning activities with reusable SVG choice components.
+- Whole-word pronunciation, spelling groups and listening cloze.
+- Active recall followed by optional group dictation, immediately or later.
+- Spaced review, independent mastery tracking and resume support.
+- Local progress, JSON backup and isolated custom vocabulary packs.
+- Responsive web interface, without an account or application backend.
+
+## Experience
+
+| Meaning & visual choices | Listening & spelling |
+| --- | --- |
+| ![Meaning activity](screenshots/study-1280.png) | ![Spelling activity](screenshots/spelling.png) |
+
+| Vocabulary exploration | Learning progress |
+| --- | --- |
+| ![Vocabulary exploration](screenshots/explore.png) | ![Learning progress](screenshots/growth.png) |
+
+## Quick start
+
+Install [Node.js 22 or later](https://nodejs.org/), then run:
+
+```sh
+git clone https://github.com/rizetngan/vocab-garden.git
+cd vocab-garden
+npm start
+```
+
+Open **http://127.0.0.1:4173** in a modern browser. No npm install or API key is required. You can also download the source archive, extract it and run npm start in that folder. Use HTTP rather than opening index.html directly because the app loads ES modules and JSON.
+
+## Learning flow
+
+```mermaid
+flowchart LR
+    A[Understand meaning] --> B[Hear the word and inspect spelling]
+    B --> C[Listening cloze]
+    C --> D[Active recall]
+    D --> E[Group dictation]
+    E --> F[Spaced review]
+    E --> G[Defer dictation]
+    G --> E
+```
+
+Only unassisted full-word spelling earns independent spelling mastery. Stability requires successful practice across multiple days. Partial spelling or assisted practice is not treated as independent mastery.
+
+## Use your own vocabulary
+
+Open **My Progress / 我的进步 → 导入自定义词库** and import a JSON file following the [content pack format](docs/content-packs.md). The included example contains 20 words across five topics. The interface is currently Chinese, with English target vocabulary.
+
+## Development
+
+```sh
+npm test
+```
+
+The app uses native ES modules, CSS, SVG, browser speech synthesis and local storage. Static hosting over HTTPS is supported. No build step is needed.
+
+## Scope and license
+
+The public engine and original public demo content are licensed under GPL-3.0-or-later. The private 475-word curriculum, bespoke illustrations, photo collection, and recorded phoneme audio are not distributed. Demo spelling groups are illustrative, not individually teacher-reviewed phonics recordings. Whole-word pronunciation depends on available browser/OS speech voices.
+
+© 2026 Rizet Ngan. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).

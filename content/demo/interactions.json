@@ -1,0 +1,202 @@
+{
+  "below": {
+    "kind": "position",
+    "prompt": "哪颗球在架子下方？",
+    "options": [
+      "上方",
+      "下方",
+      "旁边"
+    ],
+    "answer": 1
+  },
+  "bottom": {
+    "kind": "bottom",
+    "prompt": "哪颗球在盒子底部？",
+    "options": [
+      "顶部",
+      "底部",
+      "外面"
+    ],
+    "answer": 1
+  },
+  "hang": {
+    "kind": "text",
+    "prompt": "哪种状态表示悬挂？",
+    "options": [
+      "挂起来",
+      "放在地上",
+      "放进盒子"
+    ],
+    "answer": 0
+  },
+  "carry": {
+    "kind": "text",
+    "prompt": "哪种动作表示携带？",
+    "options": [
+      "放下",
+      "携带",
+      "打开"
+    ],
+    "answer": 1
+  },
+  "kick": {
+    "kind": "text",
+    "prompt": "怎样让球向前滚动？",
+    "options": [
+      "用脚踢",
+      "用手拿",
+      "静止"
+    ],
+    "answer": 0
+  },
+  "pour": {
+    "kind": "text",
+    "prompt": "怎样把水倒进杯子？",
+    "options": [
+      "盖住杯子",
+      "倾斜水壶",
+      "拿走杯子"
+    ],
+    "answer": 1
+  },
+  "repair": {
+    "kind": "text",
+    "prompt": "怎样处理损坏的物品？",
+    "options": [
+      "修理",
+      "扔掉",
+      "继续弄坏"
+    ],
+    "answer": 0
+  },
+  "perform": {
+    "kind": "text",
+    "prompt": "哪种动作是在舞台上表演？",
+    "options": [
+      "离开舞台",
+      "观看表演",
+      "进行表演"
+    ],
+    "answer": 2
+  },
+  "compare": {
+    "kind": "text",
+    "prompt": "怎样比较两个物体？",
+    "options": [
+      "只看一个",
+      "同时看两个",
+      "藏起来"
+    ],
+    "answer": 1
+  },
+  "balance": {
+    "kind": "compare",
+    "prompt": "哪个状态表示平衡？",
+    "options": [
+      "两边一样高",
+      "左边下沉",
+      "右边下沉"
+    ],
+    "answer": 0
+  },
+  "depend": {
+    "kind": "text",
+    "prompt": "哪种关系表示依赖？",
+    "options": [
+      "互不关联",
+      "缺少必要条件",
+      "需要另一个条件"
+    ],
+    "answer": 2
+  },
+  "require": {
+    "kind": "text",
+    "prompt": "植物需要什么才能生长？",
+    "options": [
+      "水",
+      "石块",
+      "空盒"
+    ],
+    "answer": 0
+  },
+  "dictionary": {
+    "kind": "object",
+    "prompt": "哪件物品可以用来查单词？",
+    "options": [
+      "杯子",
+      "词典",
+      "钱包"
+    ],
+    "answer": 1
+  },
+  "candle": {
+    "kind": "object",
+    "prompt": "哪件物品点燃后可以照明？",
+    "options": [
+      "蜡烛",
+      "雨伞",
+      "词典"
+    ],
+    "answer": 0
+  },
+  "wallet": {
+    "kind": "object",
+    "prompt": "哪件物品用来装钱？",
+    "options": [
+      "雨伞",
+      "蜡烛",
+      "钱包"
+    ],
+    "answer": 2
+  },
+  "umbrella": {
+    "kind": "object",
+    "prompt": "下雨时应该用哪件物品遮雨？",
+    "options": [
+      "雨伞",
+      "钱包",
+      "蜡烛"
+    ],
+    "answer": 0
+  },
+  "pain": {
+    "kind": "text",
+    "prompt": "选出 pain 的正确词义。",
+    "options": [
+      "疼痛",
+      "涂画",
+      "雨伞"
+    ],
+    "answer": 0
+  },
+  "paint": {
+    "kind": "text",
+    "prompt": "选出 paint 的正确词义。",
+    "options": [
+      "疼痛",
+      "涂画",
+      "举起"
+    ],
+    "answer": 1
+  },
+  "raise": {
+    "kind": "text",
+    "prompt": "选出 raise 的正确词义。",
+    "options": [
+      "放下",
+      "涂画",
+      "举起"
+    ],
+    "answer": 2
+  },
+  "amazing": {
+    "kind": "text",
+    "prompt": "选出 amazing 的正确词义。",
+    "options": [
+      "令人惊叹的",
+      "平衡",
+      "底部"
+    ],
+    "answer": 0
+  }
+}

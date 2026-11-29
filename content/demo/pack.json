@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "id": "demo-en-zh",
+  "title": "Vocab Garden · 20词示例",
+  "themes": [
+    {
+      "id": "space",
+      "title": "空间与位置"
+    },
+    {
+      "id": "actions",
+      "title": "动作与行为"
+    },
+    {
+      "id": "relations",
+      "title": "抽象关系"
+    },
+    {
+      "id": "objects",
+      "title": "具象事物"
+    },
+    {
+      "id": "phonics",
+      "title": "自然拼读"
+    }
+  ],
+  "words": [
+    {
+      "w": "below",
+      "zh": "在……下方",
+      "pos": "prep.",
+      "ex": "The lamp hangs below the shelf.",
+      "cn": "灯悬在架子下方。",
+      "ipa": "/bɪˈloʊ/",
+      "blocks": [
+        "be",
+        "low"
+      ],
+      "theme": "space",
+      "number": 1,
+      "day": 1
+    },
+    {
+      "w": "bottom",
+      "zh": "底部",
+      "pos": "n.",
+      "ex": "The coin is at the bottom of the box.",
+      "cn": "硬币在盒子底部。",
+      "ipa": "/ˈbɑtəm/",
+      "blocks": [
+        "bot",
+        "tom"
+      ],
+      "theme": "space",
+      "number": 2,
+      "day": 1
+    },
+    {
+      "w": "hang",
+      "zh": "悬挂",
+      "pos": "v.",
+      "ex": "Hang the coat on the hook.",
+      "cn": "把外套挂在钩子上。",
+      "ipa": "/hæŋ/",
+      "blocks": [
+        "hang"
+      ],
+      "theme": "space",
+      "number": 3,
+      "day": 1
+    },
+    {
+      "w": "carry",
+      "zh": "携带",
+      "pos": "v.",
+      "ex": "I carry a small bag.",
+      "cn": "我携带一个小包。",
+      "ipa": "/ˈkæri/",
+      "blocks": [
+        "car",
+        "ry"
+      ],
+      "theme": "space",
+      "number": 4,
+      "day": 1
+    },
+    {
+      "w": "kick",
+      "zh": "踢",
+      "pos": "v.",
+      "ex": "Kick the ball gently.",
+      "cn": "轻轻地踢球。",
+      "ipa": "/kɪk/",
+      "blocks": [
+        "kick"
+      ],
+      "theme": "actions",
+      "number": 5,
+      "day": 2
+    },
+    {
+      "w": "pour",
+      "zh": "倒，倾注",
+      "pos": "v.",
+      "ex": "Pour water into the glass.",
+      "cn": "把水倒进玻璃杯。",
+      "ipa": "/pɔr/",
+      "blocks": [
+        "pour"
+      ],
+      "theme": "actions",
+      "number": 6,
+      "day": 2
+    },
+    {
+      "w": "repair",
+      "zh": "修理",
+      "pos": "v.",
+      "ex": "We repair the broken chair.",
+      "cn": "我们修理坏了的椅子。",
+      "ipa": "/rɪˈper/",
+      "blocks": [
+        "re",
+        "pair"
+      ],
+      "theme": "actions",
+      "number": 7,
+      "day": 2
+    },
+    {
+      "w": "perform",
+      "zh": "表演",
+      "pos": "v.",
+      "ex": "They perform on a small stage.",
+      "cn": "他们在小舞台上表演。",
+      "ipa": "/pərˈfɔrm/",
+      "blocks": [
+        "per",
+        "form"
+      ],
+      "theme": "actions",
+      "number": 8,
+      "day": 2
+    },
+    {
+      "w": "compare",
+      "zh": "比较",
+      "pos": "v.",
+      "ex": "Compare the two pictures.",
+      "cn": "比较这两张图片。",
+      "ipa": "/kəmˈper/",
+      "blocks": [
+        "com",
+        "pare"
+      ],
+      "theme": "relations",
+      "number": 9,
+      "day": 3
+    },
+    {
+      "w": "balance",
+      "zh": "平衡",
+      "pos": "n.",
+      "ex": "Keep your balance on the board.",
+      "cn": "在板上保持平衡。",
+      "ipa": "/ˈbæləns/",
+      "blocks": [
+        "bal",
+        "ance"
+      ],
+      "theme": "relations",
+      "number": 10,
+      "day": 3
+    },
+    {
+      "w": "depend",
+      "zh": "依赖",
+      "pos": "v.",
+      "ex": "Plants depend on sunlight.",
+      "cn": "植物依赖阳光。",
+      "ipa": "/dɪˈpend/",
+      "blocks": [
+        "de",
+        "pend"
+      ],
+      "theme": "relations",
+      "number": 11,
+      "day": 3
+    },
+    {
+      "w": "require",
+      "zh": "需要",
+      "pos": "v.",
+      "ex": "These seeds require water.",
+      "cn": "这些种子需要水。",
+      "ipa": "/rɪˈkwaɪər/",
+      "blocks": [
+        "re",
+        "quire"
+      ],
+      "theme": "relations",
+      "number": 12,
+      "day": 3
+    },
+    {
+      "w": "dictionary",
+      "zh": "词典",
+      "pos": "n.",
+      "ex": "Look up the word in a dictionary.",
+      "cn": "在词典中查这个词。",
+      "ipa": "/ˈdɪkʃəˌneri/",
+      "blocks": [
+        "dic",
+        "tion",
+        "ar",
+        "y"
+      ],
+      "theme": "objects",
+      "number": 13,
+      "day": 4
+    },
+    {
+      "w": "candle",
+      "zh": "蜡烛",
+      "pos": "n.",
+      "ex": "A candle gives a little light.",
+      "cn": "蜡烛发出一点光。",
+      "ipa": "/ˈkændəl/",
+      "blocks": [
+        "can",
+        "dle"
+      ],
+      "theme": "objects",
+      "number": 14,
+      "day": 4
+    },
+    {
+      "w": "wallet",
+      "zh": "钱包",
+      "pos": "n.",
+      "ex": "The wallet holds some coins.",
+      "cn": "钱包里装着一些硬币。",
+      "ipa": "/ˈwɑlət/",
+      "blocks": [
+        "wal",
+        "let"
+      ],
+      "theme": "objects",
+      "number": 15,
+      "day": 4
+    },
+    {
+      "w": "umbrella",
+      "zh": "雨伞",
+      "pos": "n.",
+      "ex": "Open the umbrella in the rain.",
+      "cn": "下雨时撑开雨伞。",
+      "ipa": "/ʌmˈbrelə/",
+      "blocks": [
+        "um",
+        "brel",
+        "la"
+      ],
+      "theme": "objects",
+      "number": 16,
+      "day": 4
+    },
+    {
+      "w": "pain",
+      "zh": "疼痛",
+      "pos": "n.",
+      "ex": "I felt pain in my arm.",
+      "cn": "我感到手臂疼痛。",
+      "ipa": "/peɪn/",
+      "blocks": [
+        "pain"
+      ],
+      "theme": "phonics",
+      "number": 17,
+      "day": 5
+    },
+    {
+      "w": "paint",
+      "zh": "涂画",
+      "pos": "v.",
+      "ex": "Paint the door green.",
+      "cn": "把门涂成绿色。",
+      "ipa": "/peɪnt/",
+      "blocks": [
+        "paint"
+      ],
+      "theme": "phonics",
+      "number": 18,
+      "day": 5
+    },
+    {
+      "w": "raise",
+      "zh": "举起",
+      "pos": "v.",
+      "ex": "Raise your hand to ask a question.",
+      "cn": "举手提问。",
+      "ipa": "/reɪz/",
+      "blocks": [
+        "raise"
+      ],
+      "theme": "phonics",
+      "number": 19,
+      "day": 5
+    },
+    {
+      "w": "amazing",
+      "zh": "令人惊叹的",
+      "pos": "adj.",
+      "ex": "The view is amazing.",
+      "cn": "景色令人惊叹。",
+      "ipa": "/əˈmeɪzɪŋ/",
+      "blocks": [
+        "a",
+        "maz",
+        "ing"
+      ],
+      "theme": "phonics",
+      "number": 20,
+      "day": 5
+    }
+  ]
+}
