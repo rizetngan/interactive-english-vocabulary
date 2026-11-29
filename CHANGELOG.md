@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.2
+
+- Align the pour example, translation, interaction prompt and SVG feedback around pouring milk into a cup.
+- Align the repair example, translation and interaction feedback around repairing a broken bicycle.
+- Clarify the verb sense of paint as “涂；给……上色” and align its meaning choice.
+- Add automated content-consistency checks for the public bilingual demo pack.
+- Refresh all demo screenshots and the browser-recorded workflow GIF.
+- Preserve the legacy 20-word pack, storage keys, pack ID and backup compatibility.
+
+
 ## 1.1.1
 
 - Rename the project to Interactive English Vocabulary.

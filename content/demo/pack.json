@@ -102,8 +102,8 @@
       "w": "pour",
       "zh": "倒，倾注",
       "pos": "v.",
-      "ex": "Pour water into the glass.",
-      "cn": "把水倒进玻璃杯。",
+      "ex": "Pour milk into the cup.",
+      "cn": "把牛奶倒进杯子里。",
       "ipa": "/pɔr/",
       "blocks": [
         "pour"
@@ -116,8 +116,8 @@
       "w": "repair",
       "zh": "修理",
       "pos": "v.",
-      "ex": "We repair the broken chair.",
-      "cn": "我们修理坏了的椅子。",
+      "ex": "We repair the broken bike.",
+      "cn": "我们修理坏了的自行车。",
       "ipa": "/rɪˈper/",
       "blocks": [
         "re",
@@ -281,7 +281,7 @@
     },
     {
       "w": "paint",
-      "zh": "涂画",
+      "zh": "涂；给……上色",
       "pos": "v.",
       "ex": "Paint the door green.",
       "cn": "把门涂成绿色。",
