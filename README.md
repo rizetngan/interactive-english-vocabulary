@@ -8,7 +8,7 @@
 
 An open-source interactive English vocabulary learning app.
 
-[Workflow demo](https://rizetngan.github.io/interactive-english-vocabulary/?demo=workflow) · [Interaction gallery](https://rizetngan.github.io/interactive-english-vocabulary/?demo=gallery) · [Launch app](https://rizetngan.github.io/interactive-english-vocabulary/) · [简体中文](README.zh-CN.md) · [Content packs](docs/content-packs.md) · [Architecture](docs/architecture.md)
+[▶ Live workflow demo](https://rizetngan.github.io/interactive-english-vocabulary/?demo=workflow) · [8-scene interaction gallery](https://rizetngan.github.io/interactive-english-vocabulary/?demo=gallery) · [Launch app](https://rizetngan.github.io/interactive-english-vocabulary/) · [简体中文](README.zh-CN.md) · [Content packs](docs/content-packs.md) · [Architecture](docs/architecture.md)
 
 [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 ![Platform: Web](https://img.shields.io/badge/platform-Web-orange)
