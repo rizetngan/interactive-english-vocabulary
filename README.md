@@ -1,12 +1,14 @@
 <div align="center">
 
-![Vocab Garden — interactive vocabulary learning](screenshots/hero-en.png)
+![Interactive English Vocabulary — interactive vocabulary learning](screenshots/hero-en.png)
 
-# Vocab Garden
+# Interactive English Vocabulary
 
-**An open-source interactive vocabulary learning engine.**
+**Learn by Interacting, Remember by Doing.**
 
-[Workflow demo](https://rizetngan.github.io/vocab-garden/?demo=workflow) · [Interaction gallery](https://rizetngan.github.io/vocab-garden/?demo=gallery) · [Launch app](https://rizetngan.github.io/vocab-garden/) · [简体中文](README.zh-CN.md) · [Content packs](docs/content-packs.md) · [Architecture](docs/architecture.md)
+An open-source interactive English vocabulary learning app.
+
+[Workflow demo](https://rizetngan.github.io/interactive-english-vocabulary/?demo=workflow) · [Interaction gallery](https://rizetngan.github.io/interactive-english-vocabulary/?demo=gallery) · [Launch app](https://rizetngan.github.io/interactive-english-vocabulary/) · [简体中文](README.zh-CN.md) · [Content packs](docs/content-packs.md) · [Architecture](docs/architecture.md)
 
 [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 ![Platform: Web](https://img.shields.io/badge/platform-Web-orange)
@@ -16,7 +18,7 @@
 
 ## See the learning workflow
 
-[![Actual browser-recorded learning workflow](screenshots/workflow.gif)](https://rizetngan.github.io/vocab-garden/?demo=workflow)
+[![Actual browser-recorded learning workflow](screenshots/workflow.gif)](https://rizetngan.github.io/interactive-english-vocabulary/?demo=workflow)
 
 Try **pour**, **compare** and **repair** in the guided workflow. The eight-scene gallery offers drag, click, multi-step and keyboard interactions without changing your regular learning progress.
 
@@ -27,7 +29,7 @@ Try **pour**, **compare** and **repair** in the guided workflow. The eight-scene
 
 ## What makes it different
 
-Vocab Garden guides learners from meaning to spelling and independent recall. A configurable content pack drives the same learning engine, rather than hard-coding a curriculum into the application.
+Interactive English Vocabulary guides learners from meaning to spelling and independent recall. A configurable content pack drives the same learning engine, rather than hard-coding a curriculum into the application.
 
 - Eight original SVG meaning scenes with drag, click and multi-step interactions, plus generic choices.
 - Whole-word pronunciation, spelling groups and listening cloze.
@@ -51,8 +53,8 @@ Vocab Garden guides learners from meaning to spelling and independent recall. A 
 Install [Node.js 22 or later](https://nodejs.org/), then run:
 
 ```sh
-git clone https://github.com/rizetngan/vocab-garden.git
-cd vocab-garden
+git clone https://github.com/rizetngan/interactive-english-vocabulary.git
+cd interactive-english-vocabulary
 npm start
 ```
 
@@ -84,6 +86,10 @@ npm test
 ```
 
 The app uses native ES modules, CSS, SVG, browser speech synthesis and local storage. Static hosting over HTTPS is supported. No build step is needed.
+
+## Upgrade from Vocab Garden
+
+This is the same project under a clearer name. Existing browser progress and older JSON backups remain compatible on the same browser and origin. The internal pack identity and storage keys are intentionally unchanged.
 
 ## Scope and license
 

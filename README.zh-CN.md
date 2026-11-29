@@ -1,18 +1,18 @@
 <div align="center">
 
-![Vocab Garden · 交互式词汇学习引擎](screenshots/hero-zh.png)
+![Interactive English Vocabulary · 交互式词汇学习引擎](screenshots/hero-zh.png)
 
-# Vocab Garden · 交互式词汇学习引擎
+# Interactive English Vocabulary · 交互式词汇学习引擎
 
-**从理解词义，到独立拼写与主动回想。**
+**通过互动理解英语词汇，通过操作建立记忆。**
 
-[完整学习流程 Demo](https://rizetngan.github.io/vocab-garden/?demo=workflow) · [互动展厅](https://rizetngan.github.io/vocab-garden/?demo=gallery) · [正式应用](https://rizetngan.github.io/vocab-garden/) · [English](README.md) · [自定义词库](docs/content-packs.md) · [架构说明](docs/architecture.md)
+[完整学习流程 Demo](https://rizetngan.github.io/interactive-english-vocabulary/?demo=workflow) · [互动展厅](https://rizetngan.github.io/interactive-english-vocabulary/?demo=gallery) · [正式应用](https://rizetngan.github.io/interactive-english-vocabulary/) · [English](README.md) · [自定义词库](docs/content-packs.md) · [架构说明](docs/architecture.md)
 
 </div>
 
 ## 完整学习流程演示
 
-[![真实浏览器操作录制](screenshots/workflow.gif)](https://rizetngan.github.io/vocab-garden/?demo=workflow)
+[![真实浏览器操作录制](screenshots/workflow.gif)](https://rizetngan.github.io/interactive-english-vocabulary/?demo=workflow)
 
 三个精选单词串起完整学习闭环，另有八种可自由操作的原版 SVG 互动场景。演示记录与正式学习数据隔离。
 
@@ -23,7 +23,7 @@
 
 ## 项目特色
 
-Vocab Garden 将学习引擎与教学内容分离，通过词义互动、整词听读、听音补全、主动回想和分组默写形成学习闭环。
+Interactive English Vocabulary 将学习引擎与教学内容分离，通过词义互动、整词听读、听音补全、主动回想和分组默写形成学习闭环。
 
 - 8个精选原创 SVG 词义互动，支持拖动、点击、多步骤操作，搭配通用情境题。
 - 拼写分块、浏览器整词朗读、听音补全。
@@ -51,8 +51,8 @@ Vocab Garden 将学习引擎与教学内容分离，通过词义互动、整词�
 安装 [Node.js 22+](https://nodejs.org/)，执行：
 
 ```sh
-git clone https://github.com/rizetngan/vocab-garden.git
-cd vocab-garden
+git clone https://github.com/rizetngan/interactive-english-vocabulary.git
+cd interactive-english-vocabulary
 npm start
 ```
 
@@ -71,6 +71,10 @@ npm test
 ```
 
 原生 JavaScript ES Modules + CSS + SVG，无构建依赖。可部署在 HTTPS 静态站点。
+
+## 从旧版升级
+
+原 Vocab Garden 更名为 Interactive English Vocabulary。保留原词库内部标识、存储键与历史 JSON 备份兼容性；同一浏览器、同一源站可继续使用原学习记录。
 
 ## 开源范围
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1
+
+- Rename the project to Interactive English Vocabulary.
+- Refresh the application identity, bilingual README, screenshots and workflow recording.
+- Preserve the original storage namespace, pack identity and backup format for backward compatibility.
+- Update repository and live-demo links.
+
 ## 1.1.0
 
 - Add eight original vector-only interactive scenes and two new sample words (22 total).
