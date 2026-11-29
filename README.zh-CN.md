@@ -6,7 +6,7 @@
 
 **从理解词义，到独立拼写与主动回想。**
 
-[English](README.md) · [自定义词库](docs/content-packs.md) · [架构说明](docs/architecture.md)
+[在线体验](https://rizetngan.github.io/vocab-garden/) · [English](README.md) · [自定义词库](docs/content-packs.md) · [架构说明](docs/architecture.md)
 
 </div>
 

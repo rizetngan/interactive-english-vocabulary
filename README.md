@@ -6,7 +6,7 @@
 
 **An open-source interactive vocabulary learning engine.**
 
-[简体中文](README.zh-CN.md) · [Content packs](docs/content-packs.md) · [Architecture](docs/architecture.md)
+[Live demo](https://rizetngan.github.io/vocab-garden/) · [简体中文](README.zh-CN.md) · [Content packs](docs/content-packs.md) · [Architecture](docs/architecture.md)
 
 [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 ![Platform: Web](https://img.shields.io/badge/platform-Web-orange)
