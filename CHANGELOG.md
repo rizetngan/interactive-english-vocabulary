@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Make the eight original scenes the focus of Word Atlas, with a live shoe-and-shelf scene on the home page.
+- Add clear placement cues, retry feedback and a visible no-drag action for every scene.
+- Keep mobile learning actions in reach; let the example and translation open on demand.
+- Align the bilingual `below` example with its illustrated scene and migrate existing public-pack records.
+
 ## 1.1.2
 
 - Align the pour example, translation, interaction prompt and SVG feedback around pouring milk into a cup.

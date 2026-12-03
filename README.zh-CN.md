@@ -1,10 +1,10 @@
 <div align="center">
 
-![Interactive English Vocabulary · 交互式词汇学习引擎](screenshots/hero-zh.png)
+![Interactive English Vocabulary · 交互式词汇学习引擎](screenshots/word-atlas-desktop.png)
 
 # Interactive English Vocabulary · 交互式词汇学习引擎
 
-**通过互动理解英语词汇，通过操作建立记忆。**
+**Word Atlas · 互动词义图鉴。** 在首页就能试着把鞋子放到架子下方，再进入发音、拼写与回想。
 
 [▶ 在线体验完整学习流程](https://rizetngan.github.io/interactive-english-vocabulary/?demo=workflow) · [8种互动场景展厅](https://rizetngan.github.io/interactive-english-vocabulary/?demo=gallery) · [正式应用](https://rizetngan.github.io/interactive-english-vocabulary/) · [English](README.md) · [自定义词库](docs/content-packs.md) · [架构说明](docs/architecture.md)
 
@@ -33,6 +33,12 @@ Interactive English Vocabulary 将学习引擎与教学内容分离，通过词�
 - 桌面、平板、手机响应式布局，无需账号。
 
 ## 实际界面
+
+| 图鉴首页 · 手机 | 词义练习 · 手机 |
+| --- | --- |
+| ![架子与鞋子](screenshots/word-atlas-mobile.png) | ![倒奶场景完成后的学习界面](screenshots/word-atlas-lesson-mobile.png) |
+
+场景除了拖动，也可以通过点按或键盘完成。新版继续保留学习记录与备份工具。
 
 | 词义互动 | 拼写分块 |
 | --- | --- |

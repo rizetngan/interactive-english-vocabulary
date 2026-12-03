@@ -3,7 +3,7 @@ import {E} from '../learning/spelling.mjs';
 export const showcaseWords=['below','compare','kick','pour','repair','balance','breath','language'];
 export const workflowWords=['pour','compare','repair'];
 const specs={
- below:{label:'空间关系',hint:'拖动鞋子到架子下方。',parts:[['shoe','鞋子',8,66,25,23,61,77]],target:[42,48,39,39]},
+ below:{label:'空间关系',hint:'把鞋子拖到架子下方。',parts:[['shoe','鞋子',8,66,25,23,61,77]],target:[41.7,48.8,38.9,37.6]},
  compare:{label:'图片对照',hint:'将两张图片分别拖入下方的对照框。',parts:[['a','左图',5,7,40,37,25,72],['b','右图',55,7,40,37,75,72]]},
  kick:{label:'动作语义',hint:'点击踢球者的脚，把球踢给同伴。',parts:[['kick','踢球',27,54,17,21]]},
  pour:{label:'液体流动',hint:'向右拖动牛奶瓶，倒入杯中。',parts:[['pour','牛奶瓶',13,24,32,58,64,48]]},
@@ -17,7 +17,27 @@ export const showcaseLabel=w=>specs[w]?.label||'';
 export function hasShowcase(w,assets){return !!specs[w]&&!!assets?.[w]}
 export function showcaseMarkup(w,assets,state={},done=false){
  const a=assets[w],spec=specs[w],steps=state.steps||[];
- return '<section class="vg-showcase" data-showcase="'+w+'"><div class="vg-showcase-stage v155-inline-game" data-v155-word="'+w+'" data-state="'+(done?w:'idle')+'"><div class="v155-svg-stage">'+a.svg.replace(/ data-act="v155-game-choice"/g,' data-legacy-act="v155-game-choice"').replace(/ tabindex="0"/g,' tabindex="-1"').replace(/ role="button"/g,'')+'</div>'+spec.parts.map(([id,label,x,y,ww,hh,tx,ty])=>'<button type="button" class="vg-hotspot '+(w==='language'?'vg-phrase':'')+'" data-part="'+id+'" aria-label="'+E(label)+'" style="left:'+x+'%;top:'+y+'%;width:'+ww+'%;height:'+hh+'%" '+(tx!==undefined?'data-tx="'+tx+'" data-ty="'+ty+'"':'')+' '+(done||steps.includes(id)||(id==='pedal'&&!steps.includes('chain'))?'disabled':'')+'>'+(w==='language'?E(label):'<span class="vg-hotspot-dot" aria-hidden="true"></span>')+'</button>').join('')+(w==='language'?'<span class="vg-language-title">English</span>':'')+'</div><div class="vg-showcase-instruction"><span>'+E(spec.hint)+'</span><button type="button" class="vg-key-action" data-showcase-help>键盘 / 点击操作</button></div><p class="vg-showcase-result" role="status">'+(done?E(a.success):'')+'</p></section>';
+ const available=spec.parts.find(([id])=>!steps.includes(id)&&(id!=='pedal'||steps.includes('chain')));
+ return '<section class="vg-showcase" data-showcase="'+w+'"><div class="vg-showcase-stage v155-inline-game" data-v155-word="'+w+'" data-state="'+(done?w:'idle')+'"><div class="v155-svg-stage">'+a.svg.replace(/ data-act="v155-game-choice"/g,' data-legacy-act="v155-game-choice"').replace(/ tabindex="0"/g,' tabindex="-1"').replace(/ role="button"/g,'')+'</div>'+spec.parts.map(([id,label,x,y,ww,hh,tx,ty])=>'<button type="button" class="vg-hotspot '+(w==='language'?'vg-phrase':'')+'" data-part="'+id+'" aria-label="'+E(label)+'" style="left:'+x+'%;top:'+y+'%;width:'+ww+'%;height:'+hh+'%" '+(tx!==undefined?'data-tx="'+tx+'" data-ty="'+ty+'"':'')+' '+(done||steps.includes(id)||(id==='pedal'&&!steps.includes('chain'))?'disabled':'')+'>'+(w==='language'?E(label):'<span class="vg-hotspot-dot" aria-hidden="true"></span>')+'</button>').join('')+(w==='language'?'<span class="vg-language-title">English</span>':'')+'</div><div class="vg-showcase-instruction"><span>'+E(spec.hint)+'</span><button type="button" class="vg-key-action" data-showcase-help '+(done?'hidden':'')+'>'+E(actionLabel(w,available?.[0]))+'</button></div><p class="vg-showcase-result" tabindex="-1" role="status" data-feedback="'+(done?'success':'idle')+'">'+(done?outcomeMarkup(w,a):'')+'</p></section>';
+}
+// Dragging is optional: every move also has a named button outside the image.
+const alternatives={
+ below:{shoe:'点按放置鞋子'},compare:{a:'放置左图',b:'放置右图'},
+ kick:{kick:'踢球'},pour:{pour:'倾倒牛奶'},repair:{chain:'装回链条',pedal:'踩踏板'},
+ balance:{center:'把重心移回中间'},breath:{breath:'观察一次呼吸'},
+ language:{one:'加入 Hello',two:'加入 Good morning',three:'加入 Thank you'}
+};
+const actionLabel=(w,id)=>alternatives[w]?.[id]||'操作场景';
+const outcomeMarkup=(w,a)=>w==='below'
+ ? '<strong lang="en">The shoes are below the shelf.</strong><span>鞋子在架子的下方。</span>'
+ : E(a.success);
+export function isValidDrop(w,x,y,tx,ty){
+ const bounds=specs[w]?.target;
+ if(bounds){
+   const [left,top,width,height]=bounds;
+   return x>=left&&x<=left+width&&y>=top&&y<=top+height;
+ }
+ return Math.abs(x-tx)<22&&Math.abs(y-ty)<23;
 }
 const q=(svg,s)=>svg.querySelector(s);
 const set=(svg,s,k,v)=>q(svg,s)?.setAttribute(k,v);
@@ -33,16 +53,78 @@ export function drawShowcase(root,w,state={},done=false){
  if(w==='language'){for(const id of ['one','two','three']){set(svg,'.svg-language-phrase-'+id,'transform',has(id)?'translate(133 0)':'');const btn=root.querySelector('[data-part="'+id+'"]');if(btn&&has(id)){btn.style.left='60.6%';btn.classList.add('placed')}}set(svg,'.svg-language-connect','opacity',done?'1':'0')}
  for(const btn of root.querySelectorAll('[data-part]'))btn.disabled=done||has(btn.dataset.part)||(btn.dataset.part==='pedal'&&!has('chain'));
 }
+const movingParts={
+ below:{shoe:'.svg-below-shoes'},compare:{a:'.svg-compare-card-a',b:'.svg-compare-card-b'},
+ pour:{pour:'.b037-bottle'},repair:{chain:'.svg-repair-broken-chain'},balance:{center:'.b069-marker'},
+ language:{one:'.svg-language-phrase-one',two:'.svg-language-phrase-two',three:'.svg-language-phrase-three'}
+};
 export function mountShowcase(root,w,assets,state,done,onChange){
- if(!root)return;state.steps=Array.isArray(state.steps)?state.steps:[];let finished=!!done;const stage=root.querySelector('.vg-showcase-stage'),spec=specs[w];drawShowcase(root,w,state,finished);
- function activate(id){if(finished||state.steps.includes(id)||(id==='pedal'&&!state.steps.includes('chain')))return;state.steps.push(id);finished=spec.parts.every(p=>state.steps.includes(p[0]));drawShowcase(root,w,state,finished);root.querySelector('.vg-showcase-result').textContent=finished?assets[w].success:w==='repair'?'链条已装回，点击踏板检验。':'继续完成剩余操作。';onChange(state,finished);}
- for(const btn of root.querySelectorAll('[data-part]')){
- let start=null,suppress=false;const moving=({below:{shoe:'.svg-below-shoes'},compare:{a:'.svg-compare-card-a',b:'.svg-compare-card-b'},pour:{pour:'.b037-bottle'},repair:{chain:'.svg-repair-broken-chain'},balance:{center:'.b069-marker'},language:{one:'.svg-language-phrase-one',two:'.svg-language-phrase-two',three:'.svg-language-phrase-three'}})[w]?.[btn.dataset.part];const object=moving?root.querySelector(moving):null;const clear=()=>{btn.style.transform='';if(object){object.style.transform='';object.style.transition=''}};
- btn.addEventListener('pointerdown',e=>{if(btn.disabled||btn.dataset.tx===undefined)return;start={x:e.clientX,y:e.clientY};btn.setPointerCapture(e.pointerId)});
- btn.addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.hypot(dx,dy)>5){btn.style.transform='translate('+dx+'px,'+dy+'px)';if(object){const factor=360/stage.getBoundingClientRect().width;object.style.transition='none';object.style.transform=w==='pour'?'rotate('+Math.max(0,Math.min(67,dx*factor*.8))+'deg)':'translate('+dx*factor+'px,'+dy*factor+'px)'}}});
- btn.addEventListener('pointercancel',()=>{start=null;clear()});
- btn.addEventListener('pointerup',e=>{if(!start)return;const d=Math.hypot(e.clientX-start.x,e.clientY-start.y);start=null;btn.style.transform='';if(d<7)return;suppress=true;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,tx=Number(btn.dataset.tx),ty=Number(btn.dataset.ty);if(Math.abs(x-tx)<22&&Math.abs(y-ty)<23)activate(btn.dataset.part);else root.querySelector('.vg-showcase-result').textContent='再试一次，把物件移到目标区域。';setTimeout(()=>suppress=false,0)});
- btn.addEventListener('click',()=>{if(!suppress)activate(btn.dataset.part)});
+ if(!root)return;
+ state.steps=Array.isArray(state.steps)?state.steps:[];
+ let finished=!!done;
+ const stage=root.querySelector('.vg-showcase-stage'),spec=specs[w];
+ const result=root.querySelector('.vg-showcase-result'),alternative=root.querySelector('[data-showcase-help]');
+ drawShowcase(root,w,state,finished);
+ const current=()=>[...root.querySelectorAll('[data-part]:not(:disabled)')][0];
+ const announce=(kind,text)=>{result.dataset.feedback=kind;result.textContent=text};
+ function activate(id,initiator){
+   if(finished||state.steps.includes(id)||(id==='pedal'&&!state.steps.includes('chain')))return;
+   const moveFocus=document.activeElement===initiator;
+   state.steps.push(id);
+   finished=spec.parts.every(p=>state.steps.includes(p[0]));
+   drawShowcase(root,w,state,finished);
+   if(finished){result.dataset.feedback='success';result.innerHTML=outcomeMarkup(w,assets[w])}
+   else announce('progress',w==='repair'?'链条已装回，点击踏板检验。':'已放置，继续操作剩余物件。');
+   alternative.hidden=finished;
+   if(!finished)alternative.textContent=actionLabel(w,current()?.dataset.part);
+   if(moveFocus&&finished)result.focus({preventScroll:true});
+   else if(moveFocus&&initiator!==alternative)current()?.focus({preventScroll:true});
+   onChange(state,finished);
  }
- root.querySelector('[data-showcase-help]').addEventListener('click',()=>{const b=root.querySelector('[data-part]:not(:disabled)');if(b){b.focus();root.querySelector('.vg-showcase-result').textContent='按 Enter 或空格完成当前操作，也可以直接点击高亮物件。'}});
+ for(const btn of root.querySelectorAll('[data-part]')){
+   let start=null,suppress=false;
+   const wTarget=spec.target;
+   const moving=movingParts[w]?.[btn.dataset.part];
+   const object=moving?root.querySelector(moving):null;
+   const clear=()=>{delete stage.dataset.drag;btn.style.transform='';if(object){object.style.transform='';object.style.transition=''}};
+   const valid=e=>{
+     const r=stage.getBoundingClientRect();
+     const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+     return isValidDrop(w,x,y,Number(btn.dataset.tx),Number(btn.dataset.ty));
+   };
+   btn.addEventListener('pointerdown',e=>{
+     if(!e.isPrimary||e.button!==0||btn.disabled||btn.dataset.tx===undefined)return;
+     suppress=false;
+     start={x:e.clientX,y:e.clientY,pointer:e.pointerId};
+     btn.setPointerCapture(e.pointerId);
+   });
+   btn.addEventListener('pointermove',e=>{
+     if(!start||start.pointer!==e.pointerId)return;
+     const dx=e.clientX-start.x,dy=e.clientY-start.y;
+     if(Math.hypot(dx,dy)<7)return;
+     stage.dataset.drag=wTarget&&valid(e)?'ready':'moving';
+     btn.style.transform='translate('+dx+'px,'+dy+'px)';
+     if(object){
+       const factor=360/stage.getBoundingClientRect().width;
+       object.style.transition='none';
+       object.style.transform=w==='pour'?'rotate('+Math.max(0,Math.min(67,dx*factor*.8))+'deg)':'translate('+dx*factor+'px,'+dy*factor+'px)';
+     }
+   });
+   const cancel=()=>{start=null;clear()};
+   btn.addEventListener('pointercancel',cancel);
+   btn.addEventListener('lostpointercapture',cancel);
+   btn.addEventListener('pointerup',e=>{
+     if(!start||start.pointer!==e.pointerId)return;
+     const moved=Math.hypot(e.clientX-start.x,e.clientY-start.y)>=7;
+     start=null;
+     clear();
+     if(!moved)return;
+     suppress=true;
+     if(valid(e))activate(btn.dataset.part,btn);
+     else announce('retry',w==='below'?'再试一次，松手时把鞋子放到架子下方。':'再试一次，把物件移到目标区域。');
+     setTimeout(()=>{suppress=false},0);
+   });
+   btn.addEventListener('click',()=>{if(!suppress)activate(btn.dataset.part,btn)});
+ }
+ alternative.addEventListener('click',()=>{const next=current();if(next)activate(next.dataset.part,alternative)});
 }

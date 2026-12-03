@@ -62,3 +62,11 @@ test('the original 20-word migration fixture remains unchanged', () => {
   assert.equal(legacy.words.find(item => item.w === 'pour').ex, 'Pour water into the glass.');
   assert.equal(legacy.words.find(item => item.w === 'repair').ex, 'We repair the broken chair.');
 });
+
+test('below uses the same shoes and shelf in the bilingual example and scene', () => {
+  const item = word('below');
+  assert.equal(item.ex, 'The shoes are below the shelf.');
+  assert.equal(item.cn, '鞋子在架子的下方。');
+  assert.match(interactions.below.prompt, /鞋子.*架子/);
+  assert.match(scenes.below.success, /The shoes are below the shelf\. 鞋子在架子的下方。/);
+});

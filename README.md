@@ -1,12 +1,12 @@
 <div align="center">
 
-![Interactive English Vocabulary — interactive vocabulary learning](screenshots/hero-en.png)
+![Interactive English Vocabulary — interactive vocabulary learning](screenshots/word-atlas-desktop.png)
 
 # Interactive English Vocabulary
 
 **Learn by Interacting, Remember by Doing.**
 
-An open-source interactive English vocabulary learning app.
+Word Atlas is an open-source vocabulary app. Try the illustration on the home page, then move from meaning to pronunciation, spelling and recall.
 
 [▶ Live workflow demo](https://rizetngan.github.io/interactive-english-vocabulary/?demo=workflow) · [8-scene interaction gallery](https://rizetngan.github.io/interactive-english-vocabulary/?demo=gallery) · [Launch app](https://rizetngan.github.io/interactive-english-vocabulary/) · [简体中文](README.zh-CN.md) · [Content packs](docs/content-packs.md) · [Architecture](docs/architecture.md)
 
@@ -39,6 +39,12 @@ Interactive English Vocabulary guides learners from meaning to spelling and inde
 - Responsive web interface, without an account or application backend.
 
 ## Experience
+
+| Atlas home on mobile | Meaning lesson on mobile |
+| --- | --- |
+| ![Shoes and shelf](screenshots/word-atlas-mobile.png) | ![Pour interaction after completing the scene](screenshots/word-atlas-lesson-mobile.png) |
+
+The scene also has a visible tap or keyboard action. The same learning progress and backup tools remain available.
 
 | Meaning & visual choices | Listening & spelling |
 | --- | --- |
