@@ -1,6 +1,6 @@
 <div align="center">
 
-![Interactive English Vocabulary · 交互式词汇学习引擎](screenshots/word-atlas-desktop.png)
+![Interactive English Vocabulary · 交互式词汇学习引擎](screenshots/object-atelier-desktop.png)
 
 # Interactive English Vocabulary · 交互式词汇学习引擎
 
@@ -14,7 +14,7 @@
 
 [![真实浏览器操作录制](screenshots/workflow.gif)](https://rizetngan.github.io/interactive-english-vocabulary/?demo=workflow)
 
-三个精选单词串起完整学习闭环，另有八种可自由操作的原版 SVG 互动场景。演示记录与正式学习数据隔离。
+三个精选单词串起完整学习闭环，另有八种可自由操作的互动场景。演示记录与正式学习数据隔离。
 
 | pour · 液体流动 | repair · 因果交互 |
 | --- | --- |
@@ -25,7 +25,7 @@
 
 Interactive English Vocabulary 将学习引擎与教学内容分离，通过词义互动、整词听读、听音补全、主动回想和分组默写形成学习闭环。
 
-- 8个精选原创 SVG 词义互动，支持拖动、点击、多步骤操作，搭配通用情境题。
+- 8 个词义互动，支持拖动、点击、多步骤操作。below 和 pour 换成分层 WebP 美术，其余场景保留原有机制与画面。
 - 拼写分块、浏览器整词朗读、听音补全。
 - 主动回想、立即或延迟分组默写。
 - 跨天复习、独立拼写与稳定掌握分级。
@@ -36,7 +36,7 @@ Interactive English Vocabulary 将学习引擎与教学内容分离，通过词�
 
 | 图鉴首页 · 手机 | 词义练习 · 手机 |
 | --- | --- |
-| ![架子与鞋子](screenshots/word-atlas-mobile.png) | ![倒奶场景完成后的学习界面](screenshots/word-atlas-lesson-mobile.png) |
+| ![架子与鞋子](screenshots/object-atelier-mobile.png) | ![倒奶场景完成后的学习界面](screenshots/word-atlas-lesson-mobile.png) |
 
 场景除了拖动，也可以通过点按或键盘完成。新版继续保留学习记录与备份工具。
 
@@ -76,7 +76,7 @@ npm start
 npm test
 ```
 
-原生 JavaScript ES Modules + CSS + SVG，无构建依赖。可部署在 HTTPS 静态站点。
+原生 JavaScript ES Modules + CSS + WebP / SVG，无构建依赖。可部署在 HTTPS 静态站点。
 
 ## 从旧版升级
 

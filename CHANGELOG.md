@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Object Atelier UI
+
+- Apply the cream-and-sage prototype across desktop and mobile learning, the gallery, vocabulary index and progress.
+- Replace the visible artwork in below and pour with layered bitmap assets. Theme selection, learning rules and storage IDs remain unchanged.
+- Add coherent thumbnails for all eight scenes and use the original interactions for the other six.
+
 ## 1.2.0
 
 - Make the eight original scenes the focus of Word Atlas, with a live shoe-and-shelf scene on the home page.

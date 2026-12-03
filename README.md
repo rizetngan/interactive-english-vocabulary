@@ -1,6 +1,6 @@
 <div align="center">
 
-![Interactive English Vocabulary — interactive vocabulary learning](screenshots/word-atlas-desktop.png)
+![Interactive English Vocabulary — interactive vocabulary learning](screenshots/object-atelier-desktop.png)
 
 # Interactive English Vocabulary
 
@@ -31,7 +31,7 @@ Try **pour**, **compare** and **repair** in the guided workflow. The eight-scene
 
 Interactive English Vocabulary guides learners from meaning to spelling and independent recall. A configurable content pack drives the same learning engine, rather than hard-coding a curriculum into the application.
 
-- Eight original SVG meaning scenes with drag, click and multi-step interactions, plus generic choices.
+- Eight interactive meaning scenes with drag, click and multi-step interactions. Below and pour use layered WebP artwork; the six existing scene mechanics and generic choices are preserved.
 - Whole-word pronunciation, spelling groups and listening cloze.
 - Active recall followed by optional group dictation, immediately or later.
 - Spaced review, independent mastery tracking and resume support.
@@ -42,7 +42,7 @@ Interactive English Vocabulary guides learners from meaning to spelling and inde
 
 | Atlas home on mobile | Meaning lesson on mobile |
 | --- | --- |
-| ![Shoes and shelf](screenshots/word-atlas-mobile.png) | ![Pour interaction after completing the scene](screenshots/word-atlas-lesson-mobile.png) |
+| ![Shoes and shelf](screenshots/object-atelier-mobile.png) | ![Pour interaction after completing the scene](screenshots/word-atlas-lesson-mobile.png) |
 
 The scene also has a visible tap or keyboard action. The same learning progress and backup tools remain available.
 
@@ -91,7 +91,7 @@ Open **My Progress / 我的进步 → 导入自定义词库** and import a JSON 
 npm test
 ```
 
-The app uses native ES modules, CSS, SVG, browser speech synthesis and local storage. Static hosting over HTTPS is supported. No build step is needed.
+The app uses native ES modules, CSS, WebP and SVG, browser speech synthesis and local storage. Static hosting over HTTPS is supported. No build step is needed.
 
 ## Upgrade from Vocab Garden
 

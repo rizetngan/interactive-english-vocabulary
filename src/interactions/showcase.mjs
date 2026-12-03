@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import {E} from '../learning/spelling.mjs';
+import {hasAtelierArt,atelierArt} from './atelier-art.mjs';
 export const showcaseWords=['below','compare','kick','pour','repair','balance','breath','language'];
 export const workflowWords=['pour','compare','repair'];
 const specs={
@@ -17,8 +18,9 @@ export const showcaseLabel=w=>specs[w]?.label||'';
 export function hasShowcase(w,assets){return !!specs[w]&&!!assets?.[w]}
 export function showcaseMarkup(w,assets,state={},done=false){
  const a=assets[w],spec=specs[w],steps=state.steps||[];
+ const art=hasAtelierArt(w),paper=atelierArt(w);
  const available=spec.parts.find(([id])=>!steps.includes(id)&&(id!=='pedal'||steps.includes('chain')));
- return '<section class="vg-showcase" data-showcase="'+w+'"><div class="vg-showcase-stage v155-inline-game" data-v155-word="'+w+'" data-state="'+(done?w:'idle')+'"><div class="v155-svg-stage">'+a.svg.replace(/ data-act="v155-game-choice"/g,' data-legacy-act="v155-game-choice"').replace(/ tabindex="0"/g,' tabindex="-1"').replace(/ role="button"/g,'')+'</div>'+spec.parts.map(([id,label,x,y,ww,hh,tx,ty])=>'<button type="button" class="vg-hotspot '+(w==='language'?'vg-phrase':'')+'" data-part="'+id+'" aria-label="'+E(label)+'" style="left:'+x+'%;top:'+y+'%;width:'+ww+'%;height:'+hh+'%" '+(tx!==undefined?'data-tx="'+tx+'" data-ty="'+ty+'"':'')+' '+(done||steps.includes(id)||(id==='pedal'&&!steps.includes('chain'))?'disabled':'')+'>'+(w==='language'?E(label):'<span class="vg-hotspot-dot" aria-hidden="true"></span>')+'</button>').join('')+(w==='language'?'<span class="vg-language-title">English</span>':'')+'</div><div class="vg-showcase-instruction"><span>'+E(spec.hint)+'</span><button type="button" class="vg-key-action" data-showcase-help '+(done?'hidden':'')+'>'+E(actionLabel(w,available?.[0]))+'</button></div><p class="vg-showcase-result" tabindex="-1" role="status" data-feedback="'+(done?'success':'idle')+'">'+(done?outcomeMarkup(w,a):'')+'</p></section>';
+ return '<section class="vg-showcase'+(art?' atelier-showcase':'')+'" data-showcase="'+w+'"><div class="vg-showcase-stage v155-inline-game'+(art?' atelier-stage':'')+'" data-v155-word="'+w+'" data-state="'+(done?w:'idle')+'">'+(art?paper:'<div class="v155-svg-stage">'+a.svg.replace(/ data-act="v155-game-choice"/g,' data-legacy-act="v155-game-choice"').replace(/ tabindex="0"/g,' tabindex="-1"').replace(/ role="button"/g,'')+'</div>')+spec.parts.map(([id,label,x,y,ww,hh,tx,ty])=>'<button type="button" class="vg-hotspot '+(w==='language'?'vg-phrase':'')+'" data-part="'+id+'" aria-label="'+E(label)+'" style="left:'+x+'%;top:'+y+'%;width:'+ww+'%;height:'+hh+'%" '+(tx!==undefined?'data-tx="'+tx+'" data-ty="'+ty+'"':'')+' '+(done||steps.includes(id)||(id==='pedal'&&!steps.includes('chain'))?'disabled':'')+'>'+(w==='language'?E(label):'<span class="vg-hotspot-dot" aria-hidden="true"></span>')+'</button>').join('')+(w==='language'?'<span class="vg-language-title">English</span>':'')+(art?'<span class="atelier-success-mark" aria-hidden="true">✓ '+(w==='below'?'正确':'完成')+'</span>':'')+'</div><div class="vg-showcase-instruction"><span>'+E(spec.hint)+'</span><button type="button" class="vg-key-action" data-showcase-help '+(done?'hidden':'')+'>'+E(actionLabel(w,available?.[0]))+'</button></div><p class="vg-showcase-result" tabindex="-1" role="status" data-feedback="'+(done?'success':'idle')+'">'+(done?outcomeMarkup(w,a):'')+'</p></section>';
 }
 // Dragging is optional: every move also has a named button outside the image.
 const alternatives={
@@ -42,8 +44,9 @@ export function isValidDrop(w,x,y,tx,ty){
 const q=(svg,s)=>svg.querySelector(s);
 const set=(svg,s,k,v)=>q(svg,s)?.setAttribute(k,v);
 export function drawShowcase(root,w,state={},done=false){
- const svg=root.querySelector('svg'),stage=root.querySelector('.vg-showcase-stage'),steps=state.steps||[],has=id=>steps.includes(id);if(!svg)return;
+ const svg=root.querySelector('svg'),stage=root.querySelector('.vg-showcase-stage'),steps=state.steps||[],has=id=>steps.includes(id);
  stage.dataset.state=done?w:'idle';
+ if(svg){
  if(w==='below'){set(svg,'.svg-below-shoes','transform',has('shoe')?'translate(150 -5)':'');set(svg,'.svg-below-area','opacity',has('shoe')?'1':'0');set(svg,'.svg-below-reference','opacity',has('shoe')?'1':'0')}
  if(w==='compare'){for(const id of ['a','b'])set(svg,'.svg-compare-card-'+id,'transform',has(id)?'translate(0 118)':'');for(const s of ['common','different'])set(svg,'.svg-compare-'+s,'opacity',done?'1':'0')}
  if(w==='kick'){set(svg,'.svg-kick-leg','transform',done?'rotate(-38 108 142)':'');set(svg,'.svg-kick-ball','transform',done?'translate(117 7)':'');set(svg,'.svg-kick-trajectory','opacity',done?'1':'0')}
@@ -51,11 +54,12 @@ export function drawShowcase(root,w,state={},done=false){
  if(w==='repair'){set(svg,'.svg-repair-broken-chain','opacity',has('chain')?'0':'1');set(svg,'.svg-repair-fixed-chain','opacity',has('chain')?'1':'0');set(svg,'.svg-repair-working','opacity',done?'1':'0');if(done)svg.classList.add('vg-repaired')}
  if(w==='balance')svg.dataset.b03Centered=has('center')?'yes':'no';
  if(w==='language'){for(const id of ['one','two','three']){set(svg,'.svg-language-phrase-'+id,'transform',has(id)?'translate(133 0)':'');const btn=root.querySelector('[data-part="'+id+'"]');if(btn&&has(id)){btn.style.left='60.6%';btn.classList.add('placed')}}set(svg,'.svg-language-connect','opacity',done?'1':'0')}
+ }
  for(const btn of root.querySelectorAll('[data-part]'))btn.disabled=done||has(btn.dataset.part)||(btn.dataset.part==='pedal'&&!has('chain'));
 }
 const movingParts={
- below:{shoe:'.svg-below-shoes'},compare:{a:'.svg-compare-card-a',b:'.svg-compare-card-b'},
- pour:{pour:'.b037-bottle'},repair:{chain:'.svg-repair-broken-chain'},balance:{center:'.b069-marker'},
+ below:{shoe:'.atelier-shoe'},compare:{a:'.svg-compare-card-a',b:'.svg-compare-card-b'},
+ pour:{pour:'.atelier-bottle'},repair:{chain:'.svg-repair-broken-chain'},balance:{center:'.b069-marker'},
  language:{one:'.svg-language-phrase-one',two:'.svg-language-phrase-two',three:'.svg-language-phrase-three'}
 };
 export function mountShowcase(root,w,assets,state,done,onChange){
@@ -86,7 +90,7 @@ export function mountShowcase(root,w,assets,state,done,onChange){
    const wTarget=spec.target;
    const moving=movingParts[w]?.[btn.dataset.part];
    const object=moving?root.querySelector(moving):null;
-   const clear=()=>{delete stage.dataset.drag;btn.style.transform='';if(object){object.style.transform='';object.style.transition=''}};
+   const clear=()=>{delete stage.dataset.drag;btn.style.transform='';if(object){object.style.transform='';object.style.transition='';object.style.removeProperty('--drag-x');object.style.removeProperty('--drag-y');object.style.removeProperty('--drag-angle')}};
    const valid=e=>{
      const r=stage.getBoundingClientRect();
      const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
@@ -107,7 +111,11 @@ export function mountShowcase(root,w,assets,state,done,onChange){
      if(object){
        const factor=360/stage.getBoundingClientRect().width;
        object.style.transition='none';
-       object.style.transform=w==='pour'?'rotate('+Math.max(0,Math.min(67,dx*factor*.8))+'deg)':'translate('+dx*factor+'px,'+dy*factor+'px)';
+       if(hasAtelierArt(w)){
+         object.style.setProperty('--drag-x',w==='pour'?Math.max(0,Math.min(stage.clientWidth*.12,dx*.32))+'px':dx+'px');
+         object.style.setProperty('--drag-y',w==='pour'?'0px':dy+'px');
+         object.style.setProperty('--drag-angle',Math.max(0,Math.min(67,dx*factor*.8))+'deg');
+       }else object.style.transform='translate('+dx*factor+'px,'+dy*factor+'px)';
      }
    });
    const cancel=()=>{start=null;clear()};
